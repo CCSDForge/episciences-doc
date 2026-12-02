@@ -33,7 +33,7 @@ Le sélecteur de langue situé dans l'en-tête permet de basculer à tout moment
 
 Toutes les pages du tableau de bord, à l'exception de la page d'accueil et de la page de méthodologie, affichent une barre de filtres globale en haut de page. Cette barre comporte :
 
-![Barre de filtres globale](img/insights-1.png)
+![ ](img/insights-1.png)
 
 * **Filtre Année** : liste déroulante permettant de restreindre les indicateurs à une année de publication donnée, ou de conserver « Toutes les années » pour l'ensemble de la période ;
 * **Filtre Revue** : liste déroulante des revues hébergées, affichée sur la page des revues et sur l'explorateur de réseau 
@@ -51,13 +51,13 @@ Pour revenir à la vue complète, cliquez sur le bouton « Réinitialiser».
 ## Rechercher des revues et des organisations
 
 
-### Rechercher une revue (page Statistiques à l'usage des revues)
+### Rechercher une revue
 
 L'espace « Statistiques à l'usage des revues » est conçu pour les comités de revues. Pour cibler une revue particulière :
 
-1. Ouvrez la page dédiée aux revues depuis la page d'accueil ou dans le menu de navigation qui reste affiché en haut des pages  ;
+1. Ouvrez la page « Statistiques à l'usage des revues » depuis la page d'accueil ou dans le menu de navigation qui reste affiché en haut des pages  ;
 
-![Sélecteur de revue](img/insights-2.png)
+![ ](img/insights-2.png)
 
 2. Utilisez le sélecteur de revue situé dans la barre de filtres pour choisir la revue concernée, dans la liste déroulante organisée par ordre alphabétique ;
 3. Tous les indicateurs de la page sont alors recalculés pour cette seule revue.
@@ -75,13 +75,13 @@ Les indicateurs proposés pour une revue comprennent notamment :
 * les thématiques de publication ;
 * les financeurs des travaux publiés.
 
-### Rechercher une organisation (espace Statistiques par institutions)
+### Rechercher une organisation 
 
 L'espace « Statistiques à l'usage des institutions » permet de mesurer la présence d'un établissement dans les publications Episciences. Pour rechercher une organisation :
 
-1. Ouvrez la page dédiée aux institutions depuis la page d'accueil ou dans le menu de navigation qui reste affiché en haut des pages ;
+1. Ouvrez la page « Statistiques à l'usage des institutions » depuis la page d'accueil ou dans le menu de navigation qui reste affiché en haut des pages ;
 
-![Sélecteur d'institution](img/insights-3.png)
+![ ](img/insights-3.png)
 
 2. Cliquez sur le sélecteur « Institution » dans la barre de filtres ;
 3. Saisissez le nom de l'organisation (par exemple CNRS, Inria, Oxford) ou un pays dans le champ de recherche qui s'affiche. La liste se filtre au fur et à mesure de la saisie. La recherche du nom d'une organisation se fait par le nom enregistré dans le ROR. Les acronymes ne sont pas toujours supportés (ex: Inria n'est trouvable qu'en utilisant "Institut national de recherche en sciences et technologies du numérique"). 

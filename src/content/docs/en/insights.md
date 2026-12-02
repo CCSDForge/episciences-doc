@@ -33,7 +33,7 @@ The language selector in the header lets you switch between English, French, and
 
 All dashboard pages, except for the home page and the methodology page, display a global filter bar at the top of the page. This bar includes:
 
-![Global filter toolbar](img/insights-1.png)
+![ ](img/insights-1.png)
 
 * **Year Filter**: a drop-down list that allows you to limit the indicators to a specific publication year, or to select “All Years” for the entire period;
 * **Journal Filter**: a drop-down list of hosted journals, displayed on the journals page and in the network explorer;
@@ -51,13 +51,13 @@ To return to the full view, click the “Reset” button.
 ## Search for journals and organizations
 
 
-### Search for a journal (Journal Statistics page)
+### Search for a journal 
 
 The “Journal Statistics” page is designed for journal editorial boards. To search for a specific journal:
 
-1. Open the journals page from the home page or from the navigation menu that remains displayed at the top of each page;
+1. Open the “Journal Statistics” page from the home page or from the navigation menu that remains displayed at the top of each page;
 
-![Journal selector](img/insights-2.png)
+![ ](img/insights-2.png)
 
 2. Use the journal selector in the filter bar to select the relevant journal from the drop-down list, which is organized alphabetically;
 3. All metrics on the page are then recalculated for that specific journal.\
@@ -75,13 +75,13 @@ The metrics provided for a journal include, among others:
 * publication topics;
 * funding sources for published works.
 
-### Search for an organization (Statistics by Institution section)
+### Search for an organization 
 
 The “Institution statistics” page allows you to measure an institution’s presence in Episciences publications. To search for an organization:
 
-1. Open the page dedicated to institutions from the home page or from the navigation menu that remains displayed at the top of the pages;
+1. Open the “Institution statistics” page from the home page or from the navigation menu that remains displayed at the top of the pages;
 
-![Institution selector](img/insights-3.png)
+![ ](img/insights-3.png)
 
 2. Click the “Institution” dropdown in the filter bar;
 3. Enter the name of the organization (e.g., CNRS, Inria, Oxford) or a country in the search field that appears. The list is filtered as you type. The search for an organization’s name is based on the name recorded in the ROR. Acronyms are not always supported (e.g., Inria can only be found by using “Institut national de recherche en sciences et technologies du numérique”).

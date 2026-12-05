@@ -13,14 +13,19 @@ hero:
     - text: Guide de soumission
       link: /fr/submission/
       icon: open-book
-      variant: primary
+      variant: secondary
+      attrs:
+        iconPlacement: start
     - text: Gestion de revue
       link: /fr/settings/
       icon: setting
       variant: secondary
+      attrs:
+        iconPlacement: start
 ---
 
 import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+import IconCard from "../../../components/IconCard.astro";
 
 ## Parcourir la documentation par rôle
 
@@ -57,19 +62,37 @@ import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
 ## Dépôts compatibles et Open Access
 
 <CardGrid>
-  <Card title="Archives ouvertes prises en charge" icon="open-book">
-    Episciences fonctionne selon le modèle des **overlay journals** (revues sur archives ouvertes) en s'appuyant sur les serveurs de prépublication et archives ouvertes :
-    - **HAL** (archive ouverte pluridisciplinaire)
-    - **arXiv** (physique, mathématiques, informatique, etc.)
-    - **Zenodo** (dépôt multidisciplinaire de données et publications)
-    - **bioRxiv / medRxiv** via les passerelles d'import
+  <IconCard title="Archives ouvertes prises en charge" icon="archive">
+    Episciences fonctionne selon le modèle des **overlay journals** (revues sur archives ouvertes) en s'appuyant sur les serveurs de prépublication et archives ouvertes.
 
-    D'autres archives peuvent être prises en charge. Chaque revue choisit celles qu'elle accepte pour la soumission.
-  </Card>
+    [Voir les archives ouvertes partenaires &rarr;](https://www.episciences.org/partners/)
+
+  </IconCard>
 
   <Card title="Modèle Diamant (Diamond Open Access)" icon="star">
     Episciences soutient la science ouverte sans frais de publication pour les auteurs (*Article Processing Charges - APC*) ni frais de lecture pour le public. La plateforme est développée et maintenue par le **CCSD** (CNRS, Inria, INRAE).
+
+    [Découvrir le modèle de publication &rarr;](https://www.episciences.org/publishing-model/)
+
   </Card>
+</CardGrid>
+
+## Statistiques
+
+<CardGrid>
+  <IconCard title="Episciences Insights" logo="/insights-badge.svg">
+    Episciences Insights est un tableau de bord public d'indicateurs portant sur les publications en libre accès diamant hébergées par la plateforme Episciences.
+
+    [Consulter le tableau de bord &rarr;](/fr/insights/)
+
+  </IconCard>
+
+  <IconCard title="Statistiques des revues" icon="stats">
+    Des statistiques dédiées à chaque revue sont en préparation.
+
+    *À venir en 2027.*
+
+  </IconCard>
 </CardGrid>
 
 ## Ressources et aide

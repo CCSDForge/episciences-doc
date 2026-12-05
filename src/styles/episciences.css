@@ -484,3 +484,50 @@ starlight-toc a[aria-current="true"] {
     text-decoration: underline !important;
   }
 }
+
+/* ==========================================================================
+   Homepage hero buttons: same outline style for both,
+   color fill only on hover/focus so the pointed button is obvious.
+   ========================================================================== */
+.hero .sl-link-button.secondary {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-text-accent);
+  transition:
+    background-color 0.15s ease-in-out,
+    color 0.15s ease-in-out;
+}
+
+.hero .sl-link-button.secondary:hover,
+.hero .sl-link-button.secondary:focus-visible {
+  background-color: #0a32af; /* white text: 9.6:1 */
+  border-color: #0a32af;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .hero .sl-link-button.secondary:hover,
+:root[data-theme="dark"] .hero .sl-link-button.secondary:focus-visible {
+  background-color: #0aa0be; /* navy text: 7.4:1 */
+  border-color: #0aa0be;
+  color: #00003b;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .sl-link-button.secondary {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Homepage cards: push the closing link to the bottom of each card
+   so links line up across cards of the same row.
+   ========================================================================== */
+.card-grid .card .body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-grid .card .body > p:last-child {
+  margin-top: auto;
+  padding-top: 1rem; /* keeps the usual gap above the link in the tallest card */
+}

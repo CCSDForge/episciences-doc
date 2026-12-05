@@ -1,0 +1,113 @@
+---
+/**
+ * Same markup and styles as Starlight's <Card>, but with custom icons
+ * that are not in Starlight's built-in icon set (original drawings, 24x24 grid):
+ * - "archive": open archive box with papers and a handle
+ * - "stats": bar chart in front of a pie chart with a detached slice
+ * Or, instead of `icon`, a square logo image that has its own frame and background
+ * (`logo`, path in public/), shown without the colored icon box.
+ */
+interface Props {
+  title: string;
+  icon?: "archive" | "stats";
+  logo?: string;
+}
+
+const { title, icon, logo } = Astro.props;
+
+const icons = {
+  archive: `
+    <path d="M3 11 5 3h14l2 8"></path>
+    <path d="M7.5 6h9M6.5 8.5h11"></path>
+    <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <rect x="9" y="14" width="6" height="2.5" rx="1.25"></rect>`,
+  stats: `
+    <path d="M17 2.5a4.5 4.5 0 1 0 4.5 4.5H17z"></path>
+    <path d="M18.2 5.8V1.3a4.5 4.5 0 0 1 4.5 4.5z"></path>
+    <rect x="2" y="13" width="3.5" height="8"></rect>
+    <rect x="6.75" y="9" width="3.5" height="12"></rect>
+    <rect x="11.5" y="14" width="3.5" height="7"></rect>
+    <path d="M1 21h15.5"></path>`,
+};
+---
+
+<article class="card sl-flex">
+  <p class="title sl-flex">
+    {logo && <img class="logo" src={logo} alt="" />}
+    {
+      icon && (
+        <svg
+          class="icon"
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          set:html={icons[icon]}
+        />
+      )
+    }
+    <span set:html={title} />
+  </p>
+  <div class="body"><slot /></div>
+</article>
+
+<style>
+  @layer starlight.components {
+    .card {
+      --sl-card-border: var(--sl-color-purple);
+      --sl-card-bg: var(--sl-color-purple-low);
+      border: 1px solid var(--sl-color-gray-5);
+      background-color: var(--sl-color-black);
+      padding: clamp(1rem, calc(0.125rem + 3vw), 2.5rem);
+      flex-direction: column;
+      gap: clamp(0.5rem, calc(0.125rem + 1vw), 1rem);
+    }
+    .card:nth-child(4n + 1) {
+      --sl-card-border: var(--sl-color-orange);
+      --sl-card-bg: var(--sl-color-orange-low);
+    }
+    .card:nth-child(4n + 3) {
+      --sl-card-border: var(--sl-color-green);
+      --sl-card-bg: var(--sl-color-green-low);
+    }
+    .card:nth-child(4n + 4) {
+      --sl-card-border: var(--sl-color-red);
+      --sl-card-bg: var(--sl-color-red-low);
+    }
+    .card:nth-child(4n + 5) {
+      --sl-card-border: var(--sl-color-blue);
+      --sl-card-bg: var(--sl-color-blue-low);
+    }
+    .title {
+      font-weight: 600;
+      font-size: var(--sl-text-h4);
+      color: var(--sl-color-white);
+      line-height: var(--sl-line-height-headings);
+      gap: 1rem;
+      align-items: center;
+    }
+    .card .icon {
+      width: 1.333em;
+      height: 1.333em;
+      border: 1px solid var(--sl-card-border);
+      background-color: var(--sl-card-bg);
+      padding: 0.2em;
+      border-radius: 0.25rem;
+      flex-shrink: 0;
+    }
+    .card .logo {
+      width: 1.333em;
+      height: 1.333em;
+      flex-shrink: 0;
+    }
+    .card .body {
+      margin: 0;
+      font-size: clamp(var(--sl-text-sm), calc(0.5rem + 1vw), var(--sl-text-body));
+    }
+  }
+</style>

@@ -1,0 +1,168 @@
+---
+/**
+ * Wraps Starlight's PageFrame (unchanged) and adds a site-wide footer band
+ * below it: license and publisher, on the same navy as the header.
+ *
+ * Starlight's own <Footer> (edit link, last updated, previous/next) stays inside
+ * the content column; this band spans the page width instead.
+ */
+import Default from "@astrojs/starlight/components/PageFrame.astro";
+import { Icon } from "@astrojs/starlight/components";
+import { socialLinks } from "../social";
+
+const { lang } = Astro.locals.starlightRoute;
+const isFr = lang.startsWith("fr");
+const licenseHref = `https://creativecommons.org/licenses/by/4.0/deed.${isFr ? "fr" : "en"}`;
+const publisherHref = "https://www.ccsd.cnrs.fr/";
+---
+
+<div class="frame-with-footer">
+  <Default>
+    <slot name="header" slot="header" />
+    <slot name="sidebar" slot="sidebar" />
+    <slot />
+  </Default>
+  <footer class="site-footer">
+    <p>
+      <a href={licenseHref} rel="license">CC BY 4.0</a>{" - "}<a href={publisherHref} translate="no"
+        >Centre pour la communication scientifique directe</a
+      >
+    </p>
+    <ul class="social-links">
+      {
+        socialLinks.map(({ icon, label, href }) => (
+          <li>
+            <a href={href} rel="me">
+              <span class="sr-only">{label}</span>
+              <Icon name={icon} size="1.25rem" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </footer>
+</div>
+
+<script>
+  // The left menu and the "On this page" column are fixed to the window on desktop.
+  // As the footer band scrolls into view, publish how much of it is visible so both
+  // columns can end right above it (see CSS below) instead of being covered by it.
+  const footer = document.querySelector<HTMLElement>(".site-footer");
+  if (footer) {
+    let scheduled = false;
+    const update = () => {
+      scheduled = false;
+      const visible = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+      document.documentElement.style.setProperty("--episciences-footer-visible", `${visible}px`);
+    };
+    const schedule = () => {
+      if (!scheduled) {
+        scheduled = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+  }
+</script>
+
+<style>
+  /* The footer stays at the bottom of the window on short pages, and right after the
+     content on long ones (Starlight's .page alone takes the full window height). */
+  .frame-with-footer {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .frame-with-footer > :global(.page) {
+    flex: 1 0 auto;
+    min-height: 0;
+  }
+
+  .site-footer {
+    /* Full width, above the fixed side columns (they also shrink to end above it,
+       see below); below the header bar (10). */
+    position: relative;
+    z-index: var(--sl-z-index-menu);
+    /* Same navy as the header bar, in both themes */
+    background-color: #00005f;
+    color: rgba(255, 255, 255, 0.8); /* 12.6:1 on navy */
+    padding: 1.5rem var(--sl-nav-pad-x);
+    font-size: var(--sl-text-sm);
+    /* Text on the left, social icons on the right (below the text on narrow screens) */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  .social-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-links a {
+    display: flex;
+    /* Larger click area than the icon itself */
+    padding: 0.25rem;
+    margin: -0.25rem;
+    border-radius: 0.25rem;
+    transition: color 0.15s ease-in-out;
+  }
+
+  /* Cyan on hover, as the icons had in the header (5.1:1 on navy), no underline */
+  .site-footer .social-links a:hover {
+    color: #0aa0be;
+    text-decoration: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .social-links a {
+      transition: none;
+    }
+  }
+
+  /* Desktop: the fixed left menu ends right above the visible part of the footer,
+     so its last items are never hidden behind the band. */
+  @media (min-width: 50rem) {
+    :global(.sidebar-pane) {
+      inset-block-end: var(--episciences-footer-visible, 0px);
+    }
+  }
+
+  /* Same for the fixed "On this page" column (shown from 72rem) */
+  @media (min-width: 72rem) {
+    :global(.right-sidebar) {
+      height: calc(100vh - var(--episciences-footer-visible, 0px));
+    }
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+
+  /* Keep the text and icons clear of the floating "back to top" button
+     (fixed to the bottom right of the window) */
+  .site-footer {
+    padding-inline-end: 6rem;
+  }
+
+  .site-footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 2.5px;
+  }
+
+</style>

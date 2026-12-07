@@ -44,29 +44,20 @@ export default defineConfig({
         replacesTitle: false,
       },
       favicon: "/favicon.png",
+      components: {
+        // Custom dropdown so the theme list colors also apply in Firefox
+        ThemeSelect: "./src/components/ThemeSelect.astro",
+        // Logo links to the main Episciences website, title to the docs home
+        SiteTitle: "./src/components/SiteTitle.astro",
+        // Site-wide footer band (license, publisher) below the page
+        PageFrame: "./src/components/PageFrame.astro",
+      },
       lastUpdated: true,
       tableOfContents: {
         minHeadingLevel: 2,
         maxHeadingLevel: 3,
       },
-      social: [
-        { icon: "github", label: "GitHub", href: "https://github.com/CCSDForge/episciences" },
-        {
-          icon: "linkedin",
-          label: "LinkedIn",
-          href: "https://www.linkedin.com/company/ccsd-science-ouverte",
-        },
-        {
-          icon: "mastodon",
-          label: "Mastodon",
-          href: "https://social.numerique.gouv.fr/@episciences",
-        },
-        {
-          icon: "blueSky",
-          label: "Bluesky",
-          href: "https://bsky.app/profile/episciences.bsky.social",
-        },
-      ],
+      // Social links: see src/social.ts (shown in the footer band, not in the header)
       editLink: {
         baseUrl: "https://github.com/CCSDForge/episciences-doc/edit/main/",
       },

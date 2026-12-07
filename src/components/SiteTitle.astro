@@ -1,0 +1,59 @@
+---
+/**
+ * Replaces Starlight's SiteTitle, which wraps the logo and the title in a single
+ * link to the docs home. Here they are two separate links:
+ * - the Episciences logo goes to the main Episciences website;
+ * - the title ("Documentation Episciences") still goes to the docs home.
+ */
+// Same file as `logo.src` in astro.config.mjs (Starlight's internal logo modules are not public)
+import logo from "../assets/episciences.svg";
+
+const { siteTitle, siteTitleHref, lang } = Astro.locals.starlightRoute;
+
+const mainSiteHref = "https://www.episciences.org/";
+const mainSiteLabel = lang.startsWith("fr") ? "Site Episciences" : "Episciences website";
+---
+
+<div class="site-title sl-flex">
+  <a href={mainSiteHref} class="site-logo sl-flex">
+    <img alt={mainSiteLabel} src={logo.src} width={logo.width} height={logo.height} />
+  </a>
+  <a href={siteTitleHref} class="site-name sl-flex">
+    <span translate="no">
+      {siteTitle}
+    </span>
+  </a>
+</div>
+
+<style>
+  .site-title {
+    align-items: center;
+    gap: var(--sl-nav-gap);
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .site-title a {
+    align-items: center;
+    min-width: 0;
+    border-radius: 0.25rem;
+    text-decoration: none;
+  }
+
+  .site-name {
+    overflow: hidden;
+  }
+
+  .site-name span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  img {
+    height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: 0 50%;
+  }
+</style>

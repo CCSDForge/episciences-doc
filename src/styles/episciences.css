@@ -61,8 +61,9 @@ header.header {
   border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 
-/* Breathing room so the focus ring doesn't touch the title text */
-header.header .site-title {
+/* Breathing room so the focus ring doesn't touch the logo or the title text
+   (two links: logo -> main site, title -> docs home, see src/components/SiteTitle.astro) */
+header.header .site-title a {
   padding-inline: 0.25rem;
   border-radius: 0.25rem;
 }
@@ -93,19 +94,10 @@ header.header .site-title {
   letter-spacing: 0.01em;
 }
 
-/* Social icons in header */
-header.header .social-icons a {
-  color: #ffffff !important;
-  transition: color 0.15s ease-in-out;
-}
-
-header.header .social-icons a:hover {
-  color: #0aa0be !important;
-}
-
-/* Separator line between social icons and controls */
-header.header .social-icons::after {
-  border-inline-end: 1px solid rgba(255, 255, 255, 0.2) !important;
+/* Social icons moved to the footer band (src/social.ts, src/components/PageFrame.astro).
+   Starlight still renders their empty wrapper and its separator line in the header. */
+header.header .social-icons {
+  display: none !important;
 }
 
 /* Search button in header */
@@ -139,11 +131,15 @@ header.header site-search button {
   color: #00005f !important;
 }
 
-/* Dark theme: translucent field on the navy bar */
+/* Dark theme: translucent field on the navy bar, contrasted enough to stand out
+   without turning white (keeps the dark-mode logic) */
 :root[data-theme="dark"] header.header site-search button {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  color: rgba(255, 255, 255, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+  transition:
+    box-shadow 0.15s ease-in-out,
+    border-color 0.15s ease-in-out;
 }
 
 :root[data-theme="dark"] header.header site-search button svg {
@@ -156,24 +152,25 @@ header.header site-search button {
   border-color: rgba(255, 255, 255, 0.25) !important;
 }
 
+/* Same light-blue ring on hover as in light theme */
 :root[data-theme="dark"] header.header site-search button:hover {
-  background-color: rgba(255, 255, 255, 0.18) !important;
-  border-color: rgba(255, 255, 255, 0.4) !important;
-  color: #ffffff !important;
+  border-color: #0aa0be !important;
+  box-shadow: 0 0 0 3px rgba(10, 160, 190, 0.45) !important;
 }
 
-/* Focus ring on the navy header (same in both themes, the header stays navy).
+/* Focus ring on the navy header and footer band (same in both themes, they stay navy).
    The global #005fb9 ring is under 3:1 here; white gives 18:1.
    The skip link sits over the header but outside it in the DOM, so it is listed too. */
 header.header :focus-visible,
 :root[data-theme="dark"] header.header :focus-visible,
+.site-footer :focus-visible,
+:root[data-theme="dark"] .site-footer :focus-visible,
 .sl-skip-link:focus-visible,
 :root[data-theme="dark"] .sl-skip-link:focus-visible {
   outline-color: #ffffff !important;
 }
 
 /* Language and theme selectors in header */
-header.header starlight-theme-select label,
 header.header starlight-lang-select label {
   background-color: transparent !important;
   border: 1px solid transparent !important;
@@ -186,26 +183,38 @@ header.header starlight-lang-select label {
     color 0.15s ease-in-out;
 }
 
-header.header starlight-theme-select label:hover,
 header.header starlight-lang-select label:hover {
   background-color: rgba(255, 255, 255, 0.12) !important;
   border-color: rgba(255, 255, 255, 0.2) !important;
   color: #ffffff !important;
 }
 
-header.header starlight-theme-select svg,
 header.header starlight-lang-select svg {
   color: #ffffff !important;
 }
 
-header.header starlight-theme-select select,
 header.header starlight-lang-select select {
   color: inherit !important;
 }
 
-header.header starlight-theme-select option,
+/* Language dropdown list (the theme picker is a custom component, see
+   src/components/ThemeSelect.astro). Dark theme: navy list, white text. */
 header.header starlight-lang-select option {
   background-color: #00005f;
+  color: #ffffff;
+}
+
+/* Light theme: same behavior with inverted colors,
+   light gray list with navy text, dark blue on hover / selected item.
+   Native <select> lists are drawn by the browser: the list colors apply in most
+   browsers, but some (Firefox, Windows) keep their own hover highlight. */
+:root:not([data-theme="dark"]) header.header starlight-lang-select option {
+  background-color: #eceef2; /* navy text: 15:1 */
+  color: #00005f;
+}
+
+:root:not([data-theme="dark"]) header.header starlight-lang-select option:is(:hover, :focus, :checked) {
+  background-color: #00005f; /* white text: 16.6:1 */
   color: #ffffff;
 }
 
@@ -238,6 +247,17 @@ header.header .sl-menu-button {
   border-radius: 0 4px 4px 0;
   padding-inline-start: 0.6rem !important;
   padding-block: 0.35rem !important;
+}
+
+/* Hover on menu items: Starlight's default (gray-2 -> white) is clearly visible in dark
+   mode (77% -> 100% lightness) but almost invisible in light mode (23% -> 10%).
+   Light mode gets the brand blue instead, for an equally visible color change. */
+.sidebar-content a {
+  transition: color 0.15s ease-in-out;
+}
+
+:root:not([data-theme="dark"]) .sidebar-content a:not([aria-current="page"]):is(:hover, :focus-visible) {
+  color: #0a32af; /* Cyan 04 - 9.6:1 on white */
 }
 
 :root[data-theme="dark"] .sidebar-content a[aria-current="page"] {
@@ -342,11 +362,10 @@ starlight-toc a[aria-current="true"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  header.header .social-icons a,
   header.header site-search button,
-  header.header starlight-theme-select label,
   header.header starlight-lang-select label,
-  .sl-markdown-content a {
+  .sl-markdown-content a,
+  .sidebar-content a {
     transition: none;
   }
 }
@@ -482,6 +501,17 @@ starlight-toc a[aria-current="true"] {
   a {
     color: #00005f !important;
     text-decoration: underline !important;
+  }
+}
+
+/* ==========================================================================
+   Homepage hero spacing: Starlight's desktop padding
+   (clamp(2.5rem, 1rem + 10vmin, 10rem), ~96-124px) leaves large blank areas
+   under the header and under the buttons. Roughly halved here.
+   ========================================================================== */
+@media (min-width: 50rem) {
+  .hero {
+    padding-block: clamp(1.5rem, calc(0.5rem + 4vmin), 3rem);
   }
 }
 

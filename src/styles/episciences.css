@@ -76,12 +76,6 @@ header.header .site-title a {
   }
 }
 
-/* Logo sizing in header */
-.site-title img {
-  height: 2.2rem;
-  width: auto;
-}
-
 /* Site title ("Documentation") in header */
 .site-title span {
   font-family: "Manrope", sans-serif;

@@ -11,7 +11,7 @@ title: "Statistics dashboard"
 
 ## About this website 
 
-Episciences Insights is a public dashboard of metrics related to diamond open-access publications hosted by the Episciences platform. The data comes exclusively from open infrastructures (Episciences, OpenAlex, OpenAIRE Graph, ROR, zbMATH Open, and Episciences user journals) and is updated monthly. In accordance with the DORA and CoARA principles, no proprietary metrics such as the impact factor are displayed.
+[Episciences Insights](https://insights.episciences.org) is a public dashboard of metrics related to diamond open-access publications hosted by the Episciences platform. The data comes exclusively from open infrastructures (Episciences, OpenAlex, OpenAIRE Graph, ROR, zbMATH Open, and Episciences user journals) and is updated monthly. In accordance with the DORA and CoARA principles, no proprietary metrics such as the impact factor are displayed.
 
 The website is available in three languages (English, French, Spanish).
 

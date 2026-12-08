@@ -49,8 +49,10 @@ const mainSiteLabel = lang.startsWith("fr") ? "Site Episciences" : "Episciences 
     text-overflow: ellipsis;
   }
 
+  /* Only rule for the logo size (not in episciences.css, so no conflict
+     depending on the order in which stylesheets are loaded) */
   img {
-    height: calc(var(--sl-nav-height) - 2 * var(--sl-nav-pad-y));
+    height: 2.2rem;
     width: auto;
     max-width: 100%;
     object-fit: contain;

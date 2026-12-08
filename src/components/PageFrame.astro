@@ -1,7 +1,6 @@
 ---
 /**
  * Wraps Starlight's PageFrame (unchanged) and adds a site-wide footer band
- * below it: license and publisher, on the same navy as the header.
  *
  * Starlight's own <Footer> (edit link, last updated, previous/next) stays inside
  * the content column; this band spans the page width instead.
@@ -14,6 +13,10 @@ const { lang } = Astro.locals.starlightRoute;
 const isFr = lang.startsWith("fr");
 const licenseHref = `https://creativecommons.org/licenses/by/4.0/deed.${isFr ? "fr" : "en"}`;
 const publisherHref = "https://www.ccsd.cnrs.fr/";
+// Accessibility compliance status (RGAA), required on every page, linking to the
+// accessibility statement (src/content/docs/{en,fr}/accessibility.md)
+const accessibilityStatus = isFr ? "Accessibilité : non conforme" : "Accessibility: not compliant";
+const accessibilityHref = `/${isFr ? "fr" : "en"}/accessibility/`;
 ---
 
 <div class="frame-with-footer">
@@ -26,7 +29,7 @@ const publisherHref = "https://www.ccsd.cnrs.fr/";
     <p>
       <a href={licenseHref} rel="license">CC BY 4.0</a>{" - "}<a href={publisherHref} translate="no"
         >Centre pour la communication scientifique directe</a
-      >
+      >{" - "}<a href={accessibilityHref}>{accessibilityStatus}</a>
     </p>
     <ul class="social-links">
       {
@@ -44,9 +47,6 @@ const publisherHref = "https://www.ccsd.cnrs.fr/";
 </div>
 
 <script>
-  // The left menu and the "On this page" column are fixed to the window on desktop.
-  // As the footer band scrolls into view, publish how much of it is visible so both
-  // columns can end right above it (see CSS below) instead of being covered by it.
   const footer = document.querySelector<HTMLElement>(".site-footer");
   if (footer) {
     let scheduled = false;
@@ -63,7 +63,17 @@ const publisherHref = "https://www.ccsd.cnrs.fr/";
     };
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
+    // The footer also moves when the page height changes without any scroll
+    // (images, web fonts, Mermaid diagrams, <details>…).
+    new ResizeObserver(schedule).observe(document.body);
     update();
+
+    // While the mobile menu is open, Starlight traps keyboard focus in the header and
+    // menu by making `.main-frame` inert. This band sits outside `.main-frame`, so make
+    // it inert as well, or Tab would reach the footer links hidden behind the menu.
+    document.getElementById("starlight__sidebar")?.addEventListener("toggle", (event) => {
+      footer.toggleAttribute("inert", (event as ToggleEvent).newState === "open");
+    });
   }
 </script>
 
@@ -163,6 +173,14 @@ const publisherHref = "https://www.ccsd.cnrs.fr/";
     color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 2.5px;
+  }
+
+  /* Not printed, like Starlight's header and menu: links can't be clicked on paper,
+     and the navy band would waste ink. */
+  @media print {
+    .site-footer {
+      display: none;
+    }
   }
 
 </style>

@@ -8,8 +8,6 @@
  * localStorage ("starlight-theme"), "auto" follows the system color scheme, and the
  * label icon is updated through Starlight's global StarlightThemeProvider.
  *
- * Keyboard: Enter / Space / Arrow keys open the list, Arrow keys / Home / End move,
- * Enter / Space choose, Escape closes.
  */
 import { Icon } from "@astrojs/starlight/components";
 
@@ -132,6 +130,12 @@ const options = [
         close(true);
       };
 
+      // While the list is open, keep the focus on the option when the button is pressed.
+      // Otherwise the option's focusout closes the list before the click, and the click
+      // opens it again (Safari doesn't focus buttons on mousedown, so relatedTarget is null).
+      button.addEventListener("mousedown", (e) => {
+        if (!list.hidden) e.preventDefault();
+      });
       button.addEventListener("click", () => (list.hidden ? open() : close(true)));
       button.addEventListener("keydown", (e) => {
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -244,6 +248,13 @@ const options = [
 
   .ets-list[hidden] {
     display: none;
+  }
+
+  /* Mobile menu: the picker sits at the very bottom of the scrollable menu
+     (Starlight's MobileMenuFooter), so open the list upwards, over the menu items. */
+  :global(.mobile-preferences) .ets-list {
+    top: auto;
+    bottom: calc(100% + 0.375rem);
   }
 
   .ets-list li {

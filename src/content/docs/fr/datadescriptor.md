@@ -1,5 +1,9 @@
 ---
 title: "Jeux de données et data papers"
+news:
+  date: 2026-11-20
+  type: new
+  summary: "Nouvelle page sur la soumission de jeux de données et de data papers."
 ---
 
 <div class="roles-container not-content" role="region" aria-label="Rôles concernés">

@@ -1,5 +1,9 @@
 ---
 title: "Datasets and data descriptors"
+news:
+  date: 2026-11-20
+  type: new
+  summary: "New page on submitting datasets and data descriptors."
 ---
 
 <div class="roles-container not-content" role="region" aria-label="Required rights">

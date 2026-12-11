@@ -1,11 +1,15 @@
 ---
 title: "Account and user profiles"
+news:
+  date: 2026-12-11
+  type: updated
+  summary: "Account and user profiles."
 ---
 
 <!-- https://squidfunk.github.io/mkdocs-material/reference/admonitions/ -->
 
 :::tip
-If you already have an account on HAL, you do not need to create a specific account to reach Episciences. You just have to fill in your login/password of your HAL account.
+If you already have an account on HAL, you do not need to create a specific account to reach Episciences. You just have to fill in your login/password of your HAL account. 
 :::
 
 ## Create an account

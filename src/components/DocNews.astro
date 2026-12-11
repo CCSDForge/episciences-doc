@@ -1,0 +1,175 @@
+---
+/**
+ * "Recently updated" block for the homepage: lists the most recent documentation
+ * updates of one language, read from the optional `news` frontmatter field
+ * (schema in src/content.config.ts):
+ *
+ *   news:
+ *     date: 2026-12-08
+ *     type: new        # "new" (default) or "updated"
+ *     summary: New page on submitting datasets and data descriptors.
+ *
+ * Usage: <DocNews lang="fr" />   (optional `limit`, 5 by default)
+ */
+import { getCollection } from "astro:content";
+
+interface Props {
+  lang: "en" | "fr";
+  limit?: number;
+}
+
+const { lang, limit = 5 } = Astro.props;
+
+// Only pages listed in the sidebar menu are announced: pages reached
+// elsewhere (footer, e.g. the accessibility statement) are ignored even if
+// they have a `news` field. Sidebar hrefs look like "/fr/settings/".
+type SidebarEntry = (typeof Astro.locals.starlightRoute.sidebar)[number];
+const sidebarHrefs = new Set<string>();
+const collectHrefs = (items: SidebarEntry[]) => {
+  for (const item of items) {
+    if (item.type === "link") sidebarHrefs.add(item.href);
+    else collectHrefs(item.entries);
+  }
+};
+// The sidebar only exists on Starlight pages: when the homepage is rendered
+// elsewhere (llms.txt export by starlight-llms-txt), accessing it throws,
+// and the block renders nothing (no misleading "no updates" message)
+let hasSidebar = true;
+try {
+  collectHrefs(Astro.locals.starlightRoute.sidebar);
+} catch {
+  hasSidebar = false;
+}
+
+const entries = (
+  await getCollection(
+    "docs",
+    ({ id, data }) => id.startsWith(`${lang}/`) && data.news && sidebarHrefs.has(`/${id}/`),
+  )
+)
+  .sort((a, b) => b.data.news!.date.getTime() - a.data.news!.date.getTime())
+  .slice(0, limit);
+
+// Dates are written without time in the frontmatter: format them in UTC
+// so the displayed day does not shift with the build machine's time zone
+const dateFormat = new Intl.DateTimeFormat(lang, {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+// Badge shown before the title, to tell new pages from updated ones
+const typeLabels = {
+  en: { new: "New", updated: "Updated" },
+  fr: { new: "Nouveau", updated: "Mis à jour" },
+};
+
+const emptyText = {
+  en: "No recent updates.",
+  fr: "Aucune mise à jour récente.",
+};
+---
+
+{
+  !hasSidebar ? null : entries.length > 0 ? (
+    <ul class="doc-news not-content" role="list">
+      {entries.map(({ id, data }) => (
+        <li class="doc-news-item">
+          <time class="doc-news-date" datetime={data.news!.date.toISOString().slice(0, 10)}>
+            {dateFormat.format(data.news!.date)}
+          </time>
+          <p class="doc-news-line">
+            <span class={`doc-news-badge doc-news-badge--${data.news!.type}`}>
+              {typeLabels[lang][data.news!.type]}
+            </span>{" "}
+            <a class="doc-news-title" href={`/${id}/`}>
+              {data.title}
+            </a>
+            {/* Non-breaking space: the dash never starts a new line on its own */}
+            {"\u00a0"}
+            <span class="doc-news-summary">
+              <span aria-hidden="true">—</span> {data.news!.summary}
+            </span>
+          </p>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>{emptyText[lang]}</p>
+  )
+}
+
+<style>
+  .doc-news {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    background-color: var(--sl-color-black);
+  }
+  .doc-news-item {
+    display: grid;
+    grid-template-columns: 10rem 1fr;
+    /* Date and first line of text share the same baseline */
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    padding: 1rem clamp(1rem, calc(0.125rem + 3vw), 2rem);
+    border-inline-start: 4px solid var(--sl-color-accent);
+  }
+  /* Override the 75ch reading width set on li in episciences.css
+     (".sl-markdown-content li"), so each row and its separator line span the
+     whole frame. Two classes needed: Astro scopes styles with :where(),
+     which adds no specificity. */
+  .doc-news .doc-news-item,
+  .doc-news .doc-news-line {
+    max-width: none;
+  }
+  .doc-news-item + .doc-news-item {
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  .doc-news-date {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+  /* Badge, title and summary flow as one line of text (wrapping if too long) */
+  .doc-news-line {
+    margin: 0;
+  }
+  .doc-news-badge {
+    display: inline-block;
+    margin-inline-end: 0.35rem;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 0.05rem 0.5rem;
+    border-radius: 1rem;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .doc-news-badge--new {
+    color: var(--sl-color-green-high);
+    background-color: var(--sl-color-green-low);
+    border-color: var(--sl-color-green);
+  }
+  .doc-news-badge--updated {
+    color: var(--sl-color-orange-high);
+    background-color: var(--sl-color-orange-low);
+    border-color: var(--sl-color-orange);
+  }
+  .doc-news-title {
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+  .doc-news-summary {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+  /* Narrow screens: date above the title */
+  @media (max-width: 40rem) {
+    .doc-news-item {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,5 +1,9 @@
 ---
 title: "Statistics dashboard"
+news:
+  date: 2026-11-25
+  type: new
+  summary: "New page presenting Episciences Insights, the public statistics dashboard."
 ---
 
 <div class="roles-container not-content" role="region" aria-label="Access">

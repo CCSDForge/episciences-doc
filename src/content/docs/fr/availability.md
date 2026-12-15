@@ -1,5 +1,9 @@
 ---
 title: "Disponibilité des rédacteurs"
+news:
+  date: 2026-01-26
+  type: new
+  summary: "Nouvelle page expliquant comment marquer un rédacteur comme indisponible."
 ---
 
 <div class="roles-container not-content" role="region" aria-label="Rôles concernés">

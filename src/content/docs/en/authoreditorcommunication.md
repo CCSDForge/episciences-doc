@@ -1,5 +1,9 @@
 ---
 title: "Author-Editor Communication"
+news:
+  date: 2026-01-17
+  type: new
+  summary: "New page on messaging between authors and editors."
 ---
 
 This guide explains how to configure and use the communication system between authors and editors in Episciences.

@@ -1,5 +1,9 @@
 ---
 title: "Paramètres de volume"
+news:
+  date: 2026-01-26
+  type: new
+  summary: "Nouvelle page sur l'affichage des volumes vides et la modification des titres."
 ---
 
 <div class="roles-container not-content" role="region" aria-label="Rôles concernés">

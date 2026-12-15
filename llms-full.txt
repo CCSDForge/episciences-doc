@@ -12,6 +12,10 @@ N’hésitez pas à nous signaler ce que vous recherchiez en ouvrant un ticket s
 
 > Complete platform for publishing Diamond Open Access scientific overlay journals.
 
+## Recently updated
+
+[Section titled “Recently updated”](#recently-updated)
+
 ## Browse documentation by role
 
 [Section titled “Browse documentation by role”](#browse-documentation-by-role)

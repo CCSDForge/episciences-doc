@@ -1,5 +1,9 @@
 ---
 title: "Volume Settings"
+news:
+  date: 2026-01-26
+  type: new
+  summary: "New page on displaying empty volumes and editing volume titles."
 ---
 
 <div class="roles-container not-content" role="region" aria-label="Required rights">

@@ -1,5 +1,9 @@
 ---
 title: "Communication Auteur-Rédacteur"
+news:
+  date: 2026-01-17
+  type: new
+  summary: "Nouvelle page sur la messagerie entre auteurs et rédacteurs."
 ---
 
 Ce guide explique comment configurer et utiliser le système de communication entre auteurs et rédacteurs dans Episciences.

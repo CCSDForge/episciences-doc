@@ -1,5 +1,9 @@
 ---
 title: "Editor Availability"
+news:
+  date: 2026-01-26
+  type: new
+  summary: "New page explaining how to mark an editor as unavailable."
 ---
 
 <div class="roles-container not-content" role="region" aria-label="Required rights">

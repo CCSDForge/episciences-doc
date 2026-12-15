@@ -16,6 +16,7 @@
   /* Wider column for tables/images/code (default: 45rem).
      Running text is capped at 75ch in the Typography section for readability. */
   --sl-content-width: 65rem;
+  /* Episciences navy: header bar and footer band (src/components/PageFrame.astro) */
   --sl-color-bg-nav: #00005f;
 }
 
@@ -57,7 +58,7 @@ h1 {
 
 /* Header (Bandeau supérieur #00005f) */
 header.header {
-  background-color: #00005f !important;
+  background-color: var(--sl-color-bg-nav) !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
 

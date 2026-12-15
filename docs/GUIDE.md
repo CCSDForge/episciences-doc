@@ -15,10 +15,11 @@ Bienvenue dans documentation de la documentation de la plateforme [Episciences](
    - [Renommer une rubrique du menu](#b-renommer-une-rubrique-du-menu)
    - [Créer une nouvelle rubrique](#c-créer-une-nouvelle-rubrique)
    - [Personnaliser le sommaire de droite ("Sur cette page")](#d-personnaliser-le-sommaire-de-droite-sur-cette-page)
-6. [Mettre en forme le contenu (Markdown & Encadrés)](#6-mettre-en-forme-le-contenu-markdown--encadrés)
-7. [Vérifier ses modifications avant de publier](#7-vérifier-ses-modifications-avant-de-publier)
-8. [Publication et mise en ligne](#8-publication-et-mise-en-ligne)
-9. [Annexe technique (Pour les développeurs et administrateurs)](#9-annexe-technique-pour-les-développeurs-et-administrateurs)
+6. [Annoncer une nouveauté sur la page d'accueil](#6-annoncer-une-nouveauté-sur-la-page-daccueil)
+7. [Mettre en forme le contenu (Markdown & Encadrés)](#7-mettre-en-forme-le-contenu-markdown--encadrés)
+8. [Vérifier ses modifications avant de publier](#8-vérifier-ses-modifications-avant-de-publier)
+9. [Publication et mise en ligne](#9-publication-et-mise-en-ligne)
+10. [Annexe technique (Pour les développeurs et administrateurs)](#10-annexe-technique-pour-les-développeurs-et-administrateurs)
 
 ---
 
@@ -99,6 +100,7 @@ epi-doc/
    ```
 4. Modifiez le texte sous l'en-tête selon vos besoins.
 5. Enregistrez le fichier : votre navigateur sur `http://localhost:4321` se met à jour automatiquement !
+6. Si le changement est important pour les lecteurs, annoncez-le sur la page d'accueil ([section 6](#6-annoncer-une-nouveauté-sur-la-page-daccueil)).
 
 ---
 
@@ -147,6 +149,8 @@ Here is the content of your documentation...
 ### Étape 3 : Faire apparaître la page dans le menu
 
 Pour que les lecteurs puissent accéder à votre page depuis le menu latéral de gauche, il faut l'inscrire dans le fichier `astro.config.mjs` (voir la section suivante).
+
+Pour annoncer aussi la page sur la page d'accueil, voir la [section 6](#6-annoncer-une-nouveauté-sur-la-page-daccueil).
 
 ---
 
@@ -269,7 +273,100 @@ Vous pouvez ajuster son comportement directement en haut d'un article dans son e
 
 ---
 
-## 6. Mettre en forme le contenu (Markdown & Encadrés)
+## 6. Annoncer une nouveauté sur la page d'accueil
+
+La page d'accueil affiche un bloc **« Mis à jour récemment »** (« Recently updated » en anglais) avec les **5 annonces les plus récentes**.
+
+Ce bloc **n'est pas automatique** : modifier ou créer une page ne suffit pas. Pour qu'une page y apparaisse, ajoutez le champ `news` dans son en-tête, entre les deux lignes `---`.
+
+### A. Les champs à remplir
+
+```yaml
+---
+title: "Disponibilité des rédacteurs"
+news:
+  date: 2026-01-26
+  type: new
+  summary: "Nouvelle page expliquant comment marquer un rédacteur comme indisponible."
+---
+```
+
+| Champ     | Signification                                                          | Valeur à écrire                                               | Obligatoire                        |
+| :-------- | :--------------------------------------------------------------------- | :------------------------------------------------------------ | :--------------------------------- |
+| `date`    | Date de la nouveauté. Elle est affichée et sert à classer les annonces | `AAAA-MM-JJ`, par exemple `2026-01-26`. Pas de date future    | Oui                                |
+| `type`    | Nature de l'annonce. Détermine l'étiquette affichée                    | `new` (page créée) ou `updated` (page existante modifiée)     | Non (`new` si le champ est absent) |
+| `summary` | Ce qui a changé, affiché à côté du titre de la page                    | Une phrase courte entre guillemets, dans la langue du fichier | Oui                                |
+
+Le titre et le lien affichés dans le bloc sont repris automatiquement de la page.
+
+### B. Annoncer une nouvelle page (`new`)
+
+1. Créez la page en français et en anglais ([section 4](#4-comment-ajouter-une-nouvelle-page)).
+2. Ajoutez-la au menu de gauche ([section 5](#5-comment-configurer-et-réordonner-les-menus)). Une page absente du menu n'apparaît pas dans le bloc.
+3. Ajoutez le champ `news` avec `type: new` dans **les deux fichiers**.
+
+   Dans `src/content/docs/fr/mon-nouveau-guide.md` :
+
+   ```yaml
+   ---
+   title: "Mon nouveau guide"
+   news:
+     date: 2027-01-15
+     type: new
+     summary: "Nouvelle page expliquant comment exporter les articles."
+   ---
+   ```
+
+   Dans `src/content/docs/en/mon-nouveau-guide.md` :
+
+   ```yaml
+   ---
+   title: "My New Guide"
+   news:
+     date: 2027-01-15
+     type: new
+     summary: "New page explaining how to export articles."
+   ---
+   ```
+
+Résultat : la page apparaît avec l'étiquette verte **« Nouveau »** (« New »).
+
+### C. Annoncer la mise à jour d'une page existante (`updated`)
+
+1. Modifiez le contenu de la page en français et en anglais ([section 3](#3-comment-modifier-une-page-existante)).
+2. Dans l'en-tête des **deux fichiers**, ajoutez le champ `news` avec `type: updated`. Si la page a déjà un champ `news`, **remplacez** ses valeurs : une page ne peut avoir qu'une seule annonce.
+
+   ```yaml
+   ---
+   title: "Paramètres de la revue"
+   news:
+     date: 2027-01-15
+     type: updated
+     summary: "Ajout d'une section sur les relances automatiques."
+   ---
+   ```
+
+Résultat : la page apparaît avec l'étiquette orange **« Mis à jour »** (« Updated »).
+
+> **Quand annoncer une mise à jour ?** Seulement si le changement est utile aux lecteurs : nouvelle section, nouvelle fonctionnalité, procédure modifiée. Une faute corrigée ou une image remplacée ne s'annonce pas.
+
+### D. Bien écrire le résumé
+
+Le résumé dit **ce qui a changé**. Il ne répète pas le titre de la page.
+
+- ❌ `summary: "Paramètres de la revue."`
+- ✅ `summary: "Ajout d'une section sur les relances automatiques."`
+
+### E. L'annonce n'apparaît pas ?
+
+- La page est-elle dans le menu de gauche (`astro.config.mjs`) ?
+- Le champ `news` est-il présent dans le fichier de **cette langue** ? Le français et l'anglais sont indépendants.
+- Y a-t-il déjà 5 annonces plus récentes ? Les plus anciennes sortent du bloc, il n'est pas nécessaire de les supprimer.
+- Le site affiche-t-il une erreur ? Vérifiez que `type` vaut exactement `new` ou `updated`, que `summary` est rempli et que les trois lignes sous `news:` commencent par 2 espaces.
+
+---
+
+## 7. Mettre en forme le contenu (Markdown & Encadrés)
 
 ### Les bases de l'écriture en Markdown
 
@@ -309,7 +406,7 @@ Avertissement critique : Opération sensible (suppression de données, etc.).
 
 ---
 
-## 7. Vérifier ses modifications avant de publier
+## 8. Vérifier ses modifications avant de publier
 
 Avant de valider et partager vos modifications, deux vérifications simples sont recommandées :
 
@@ -341,7 +438,7 @@ Le projet utilise l'outil _Prettier_ qui aligne et formate proprement tous les f
 
 ---
 
-## 8. Publication et mise en ligne
+## 9. Publication et mise en ligne
 
 La publication de la documentation est **100 % automatisée** via GitHub Actions :
 
@@ -350,7 +447,7 @@ La publication de la documentation est **100 % automatisée** via GitHub Actions
 
 ---
 
-## 9. Annexe technique (Pour les développeurs et administrateurs)
+## 10. Annexe technique (Pour les développeurs et administrateurs)
 
 <details>
 <summary>Cliquez ici pour dérouler les détails d'architecture et de configuration avancée</summary>
